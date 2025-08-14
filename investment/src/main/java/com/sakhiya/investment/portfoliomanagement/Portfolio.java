@@ -53,12 +53,15 @@ public class Portfolio {
     @OneToMany(mappedBy = "portfolio")// one portfolio could have many assets
     private List<Asset> assets;// List of all assets associated to this portfolio
 
+    //
+    public Portfolio() {
+        // no-args constructor JPA needs this when creating an object from fields in the database
+    }
 
 
 
-    public Portfolio(UUID portfolioId, String portfolioName, UUID clientId, LocalDate createdAt, LocalDate updatedAt,
+    public Portfolio(String portfolioName, UUID clientId, LocalDate createdAt, LocalDate updatedAt,
             String investmentGoal, Double riskLevel, BigDecimal totalValue, List<Asset> assets) {
-        this.portfolioId = portfolioId;
         this.portfolioName = portfolioName;
         this.clientId = clientId;
         this.createdAt = createdAt;
